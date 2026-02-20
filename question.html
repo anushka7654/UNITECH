@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNITECH - AI Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topBar">
+  <div class="logo">UNITECH</div>
+
+  <div class="topIcons">
+      <button class="icon" onclick="callPhone()" title="Call Us">📞</button>
+      <button class="icon" onclick="openWhatsApp()" title="WhatsApp">💬</button>
+      <button class="icon" onclick="openMap()" title="Find Center">📍</button>
+
+      <div class="langWrap">
+        <button class="langBtn" onclick="toggleLang()">अ / A</button>
+        <div id="langMenu" class="langMenu">
+            <div onclick="setLang('mr')">मराठी</div>
+            <div onclick="setLang('hi')">हिंदी</div>
+            <div onclick="setLang('en')">English</div>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="botPage">
+
+    <img id="avatar" src="eraAiFace.png" class="avatar" alt="AI Assistant">
+
+    <!-- CHAT MESSAGES CONTAINER -->
+    <div id="chatMessages" class="chatMessages"></div>
+
+    <!-- TEXT INPUT AREA - AT BOTTOM -->
+    <div class="inputArea">
+        <input type="text" id="userInput" placeholder="तुमचा प्रश्न येथे टाइप करा..." onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()" class="sendBtn">📤</button>
+        <button id="micBtn" onclick="startVoiceInput()" title="Click to start/stop listening" class="micBtnSmall">🎤</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footerContent">
+        <a href="tel:+919657898382" class="footerLink">
+            📞 +91 96578 98382
+        </a>
+        <span class="footerDivider">|</span>
+        <a href="https://wa.link/9681s6" target="_blank" class="footerLink">
+            💬 WhatsApp
+        </a>
+        <span class="footerDivider">|</span>
+        <a href="https://unitechcec.com/" target="_blank" class="footerLink">
+            🌐 unitechcec.com
+        </a>
+    </div>
+</div>
+
+<script src="bot.js"></script>
+</body>
+</html>

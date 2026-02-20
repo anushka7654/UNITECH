@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Test - UNITECH</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color: white;
+    min-height: 100vh;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+}
+h1 { text-align: center; }
+.test-section {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+button {
+    background: #ffd700;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+button:hover {
+    background: #ffed4e;
+}
+#output {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    min-height: 50px;
+}
+.lang-btn {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    font-weight: bold;
+}
+.lang-btn.active {
+    background: #ffd700;
+    color: black;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎤 UNITECH Voice Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Select Language / भाषा निवडा</h2>
+        <button class="lang-btn active" onclick="testSetLang('mr')">मराठी</button>
+        <button class="lang-btn" onclick="testSetLang('hi')">हिंदी</button>
+        <button class="lang-btn" onclick="testSetLang('en')">English</button>
+        <div id="currentLang" style="margin-top: 10px;">Current: Marathi (mr-IN)</div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Speech Output / आवाज तपासा</h2>
+        <button onclick="testSpeak('mr')">मराठी बोला</button>
+        <button onclick="testSpeak('hi')">हिंदी बोलें</button>
+        <button onclick="testSpeak('en')">Speak English</button>
+        <br><br>
+        <label style="color: white;">Select Voice:</label>
+        <select id="voiceSelect" onchange="updateSelectedVoice()" style="padding: 10px; border-radius: 5px; margin: 10px 0;">
+            <option>Loading voices...</option>
+        </select>
+        <div id="voiceOutput"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Speech Input / बोलून तपासा</h2>
+        <button id="listenBtn" onclick="testListen()">🎤 Start Listening</button>
+        <button onclick="stopTest()">⏹️ Stop</button>
+        <div id="output">Recognized text will appear here...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Available Voices</h2>
+        <div id="voiceList">Loading voices...</div>
+    </div>
+</div>
+
+<script>
+let testLang = 'mr';
+let testRecognition = null;
+let testListening = false;
+let selectedVoice = null;
+
+function testSetLang(lang) {
+    testLang = lang;
+    const langNames = { mr: 'Marathi (mr-IN)', hi: 'Hindi (hi-IN)', en: 'English (en-US)' };
+    document.getElementById('currentLang').innerText = 'Current: ' + langNames[lang];
+    
+    // Update button styles
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Update voice dropdown for selected language
+    populateVoiceList();
+    
+    // Restart listening if active
+    if(testListening) {
+        stopTest();
+        setTimeout(() => testListen(), 500);
+    }
+}
+
+function populateVoiceList() {
+    const voices = speechSynthesis.getVoices();
+    const select = document.getElementById('voiceSelect');
+    
+    // Filter voices by current language
+    let filteredVoices = voices;
+    if(testLang === 'mr') {
+        filteredVoices = voices.filter(v => v.lang.includes('mr') || v.lang.includes('hi'));
+    } else if(testLang === 'hi') {
+        filteredVoices = voices.filter(v => v.lang.includes('hi') || v.lang.includes('mr'));
+    } else {
+        filteredVoices = voices.filter(v => v.lang.includes('en'));
+    }
+    
+    // If no voices for language, show all
+    if(filteredVoices.length === 0) filteredVoices = voices;
+    
+    select.innerHTML = '';
+    filteredVoices.forEach((voice, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = voice.name + ' (' + voice.lang + ')';
+        if(voice.name.toLowerCase().includes('female')) {
+            option.textContent += ' 👩';
+        }
+        select.appendChild(option);
+    });
+    
+    // Auto-select first female voice
+    const femaleIndex = filteredVoices.findIndex(v => v.name.toLowerCase().includes('female'));
+    if(femaleIndex >= 0) {
+        select.selectedIndex = femaleIndex;
+    }
+    
+    updateSelectedVoice();
+}
+
+function updateSelectedVoice() {
+    const voices = speechSynthesis.getVoices();
+    const select = document.getElementById('voiceSelect');
+    
+    let filteredVoices = voices;
+    if(testLang === 'mr') {
+        filteredVoices = voices.filter(v => v.lang.includes('mr') || v.lang.includes('hi'));
+    } else if(testLang === 'hi') {
+        filteredVoices = voices.filter(v => v.lang.includes('hi') || v.lang.includes('mr'));
+    } else {
+        filteredVoices = voices.filter(v => v.lang.includes('en'));
+    }
+    
+    if(filteredVoices.length === 0) filteredVoices = voices;
+    
+    selectedVoice = filteredVoices[select.selectedIndex];
+    console.log('Selected voice:', selectedVoice);
+}
+
+function testSpeak(lang) {
+    const texts = {
+        mr: 'नमस्कार! मी युनिटेक ची एआय सहाय्यक आहे. मराठी आवाज तपासणी.',
+        hi: 'नमस्ते! मैं यूनिटेक की एआई सहायक हूं. हिंदी आवाज परीक्षण.',
+        en: 'Hello! I am UNITECH AI assistant. English voice test.'
+    };
+    
+    const langCodes = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-US' };
+    
+    const utterance = new SpeechSynthesisUtterance(texts[lang]);
+    utterance.lang = langCodes[lang];
+    utterance.rate = 0.85;
+    utterance.pitch = 1.1;
+    
+    // Use selected voice
+    if(selectedVoice) {
+        utterance.voice = selectedVoice;
+    }
+    
+    document.getElementById('voiceOutput').innerText = 'Speaking: ' + texts[lang] + 
+        (selectedVoice ? '\nUsing: ' + selectedVoice.name : '');
+    
+    utterance.onend = () => {
+        document.getElementById('voiceOutput').innerText = 'Finished speaking.';
+    };
+    
+    utterance.onerror = (e) => {
+        document.getElementById('voiceOutput').innerText = 'Error: ' + e.error;
+    };
+    
+    speechSynthesis.speak(utterance);
+}
+
+function testListen() {
+    if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){
+        alert('Speech recognition not supported. Use Chrome browser.');
+        return;
+    }
+    
+    if(testListening) {
+        stopTest();
+        return;
+    }
+    
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    testRecognition = new SpeechRecognition();
+    
+    const langCodes = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-US' };
+    testRecognition.lang = langCodes[testLang];
+    testRecognition.continuous = true;
+    testRecognition.interimResults = false;
+    
+    testListening = true;
+    document.getElementById('listenBtn').innerText = '🔴 Listening...';
+    document.getElementById('output').innerText = 'Listening in ' + testLang + '... Speak now!';
+    
+    testRecognition.start();
+    
+    testRecognition.onresult = (event) => {
+        const last = event.results.length - 1;
+        const text = event.results[last][0].transcript;
+        const confidence = event.results[last][0].confidence;
+        
+        document.getElementById('output').innerHTML = 
+            '<strong>Recognized:</strong> ' + text + 
+            '<br><strong>Confidence:</strong> ' + (confidence * 100).toFixed(1) + '%' +
+            '<br><strong>Language:</strong> ' + testLang;
+    };
+    
+    testRecognition.onend = () => {
+        if(testListening) {
+            try {
+                testRecognition.start();
+            } catch(e) {
+                console.log('Restart error:', e);
+                stopTest();
+            }
+        }
+    };
+    
+    testRecognition.onerror = (event) => {
+        document.getElementById('output').innerText = 'Error: ' + event.error;
+        if(event.error === 'not-allowed' || event.error === 'audio-capture') {
+            stopTest();
+        }
+    };
+}
+
+function stopTest() {
+    testListening = false;
+    if(testRecognition) {
+        testRecognition.stop();
+        testRecognition = null;
+    }
+    document.getElementById('listenBtn').innerText = '🎤 Start Listening';
+}
+
+// Load available voices
+function loadVoices() {
+    const voices = speechSynthesis.getVoices();
+    const voiceList = document.getElementById('voiceList');
+    
+    if(voices.length === 0) {
+        voiceList.innerText = 'No voices loaded yet. Wait a moment...';
+        return;
+    }
+    
+    const mrVoices = voices.filter(v => v.lang.includes('mr'));
+    const hiVoices = voices.filter(v => v.lang.includes('hi'));
+    const enVoices = voices.filter(v => v.lang.includes('en'));
+    
+    voiceList.innerHTML = 
+        '<strong>Marathi:</strong> ' + (mrVoices.length > 0 ? mrVoices.map(v => v.name + (v.name.toLowerCase().includes('female') ? ' 👩' : '')).join(', ') : 'None') + '<br>' +
+        '<strong>Hindi:</strong> ' + (hiVoices.length > 0 ? hiVoices.map(v => v.name + (v.name.toLowerCase().includes('female') ? ' 👩' : '')).join(', ') : 'None') + '<br>' +
+        '<strong>English:</strong> ' + (enVoices.length > 0 ? enVoices.map(v => v.name + (v.name.toLowerCase().includes('female') ? ' 👩' : '')).join(', ') : 'None') + '<br>' +
+        '<br><small>Total voices: ' + voices.length + '</small>';
+    
+    // Populate voice dropdown
+    populateVoiceList();
+}
+
+// Load voices on page load
+speechSynthesis.addEventListener('voiceschanged', loadVoices);
+setTimeout(loadVoices, 1000);
+</script>
+
+</body>
+</html>

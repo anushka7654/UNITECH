@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Setup Guide - UNITECH</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color: white;
+    min-height: 100vh;
+}
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    color: #333;
+}
+h1 { color: #667eea; text-align: center; }
+h2 { color: #764ba2; margin-top: 30px; }
+.step {
+    background: #f0f0f0;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid #667eea;
+}
+.note {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #ffc107;
+    margin: 20px 0;
+}
+.success {
+    background: #d4edda;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #28a745;
+    margin: 20px 0;
+}
+button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+button:hover {
+    background: #764ba2;
+}
+code {
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: monospace;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎤 मराठी/हिंदी आवाज सेटअप गाईड</h1>
+    
+    <div class="note">
+        <strong>⚠️ महत्वाचे:</strong> तुमच्या device मध्ये Marathi/Hindi voices नसतील तर फक्त English मध्ये बोलेल. खालील steps follow करा.
+    </div>
+
+    <h2>📱 Android Phone साठी:</h2>
+    
+    <div class="step">
+        <strong>Step 1:</strong> Settings → System → Languages & input → Text-to-speech output
+    </div>
+    
+    <div class="step">
+        <strong>Step 2:</strong> Preferred engine: <code>Google Text-to-speech</code> निवडा
+    </div>
+    
+    <div class="step">
+        <strong>Step 3:</strong> Settings icon (⚙️) दाबा → Install voice data
+    </div>
+    
+    <div class="step">
+        <strong>Step 4:</strong> <code>हिंदी (भारत)</code> आणि <code>मराठी</code> download करा
+    </div>
+    
+    <div class="step">
+        <strong>Step 5:</strong> Chrome browser मध्ये UNITECH app उघडा
+    </div>
+
+    <h2>💻 Windows PC साठी:</h2>
+    
+    <div class="step">
+        <strong>Step 1:</strong> Settings → Time & Language → Language
+    </div>
+    
+    <div class="step">
+        <strong>Step 2:</strong> Add a language → <code>हिंदी (भारत)</code> आणि <code>मराठी</code> add करा
+    </div>
+    
+    <div class="step">
+        <strong>Step 3:</strong> Language options → Speech → Download voice
+    </div>
+    
+    <div class="step">
+        <strong>Step 4:</strong> <code>Microsoft Swara</code> (Hindi) download करा
+    </div>
+    
+    <div class="step">
+        <strong>Step 5:</strong> Chrome/Edge browser मध्ये UNITECH app उघडा
+    </div>
+
+    <h2>🌐 Browser Requirements:</h2>
+    
+    <div class="step">
+        <strong>✅ Best:</strong> Google Chrome (Android/Windows/Mac)
+    </div>
+    
+    <div class="step">
+        <strong>✅ Good:</strong> Microsoft Edge (Windows)
+    </div>
+    
+    <div class="step">
+        <strong>❌ Limited:</strong> Firefox, Safari (Marathi/Hindi support नाही)
+    </div>
+
+    <h2>🧪 Test Your Voice:</h2>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <button onclick="testMarathi()">🎤 मराठी Test</button>
+        <button onclick="testHindi()">🎤 हिंदी Test</button>
+        <button onclick="testEnglish()">🎤 English Test</button>
+    </div>
+    
+    <div id="testResult" style="text-align: center; font-size: 18px; margin: 20px 0;"></div>
+
+    <div class="success">
+        <strong>✅ Voice काम करत असेल तर:</strong><br>
+        तुम्ही आता UNITECH app मध्ये मराठी/हिंदी आवाज ऐकू शकाल!
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <button onclick="window.location.href='question.html'" style="background: #28a745; font-size: 18px;">
+            ✅ UNITECH App उघडा
+        </button>
+        <button onclick="window.location.href='test-voice.html'" style="background: #ffc107; color: #333;">
+            🧪 Advanced Test
+        </button>
+    </div>
+
+    <h2>❓ Common Issues:</h2>
+    
+    <div class="step">
+        <strong>Problem:</strong> फक्त English बोलतो<br>
+        <strong>Solution:</strong> Marathi/Hindi voice data download करा (वरील steps)
+    </div>
+    
+    <div class="step">
+        <strong>Problem:</strong> काहीच आवाज येत नाही<br>
+        <strong>Solution:</strong> Volume check करा, Chrome browser वापरा
+    </div>
+    
+    <div class="step">
+        <strong>Problem:</strong> Mic काम करत नाही<br>
+        <strong>Solution:</strong> Browser ला microphone permission द्या
+    </div>
+
+</div>
+
+<script>
+function testMarathi() {
+    const text = "नमस्कार! मी युनिटेक ची एआय सहाय्यक आहे.";
+    testVoice(text, "mr-IN", "मराठी");
+}
+
+function testHindi() {
+    const text = "नमस्ते! मैं यूनिटेक की एआई सहायक हूं.";
+    testVoice(text, "hi-IN", "हिंदी");
+}
+
+function testEnglish() {
+    const text = "Hello! I am UNITECH AI assistant.";
+    testVoice(text, "en-US", "English");
+}
+
+function testVoice(text, lang, langName) {
+    const result = document.getElementById('testResult');
+    result.innerHTML = '🔊 Testing ' + langName + ' voice...';
+    
+    const voices = speechSynthesis.getVoices();
+    const hasVoice = voices.some(v => v.lang.includes(lang.split('-')[0]));
+    
+    if(!hasVoice && lang !== 'en-US') {
+        result.innerHTML = '❌ ' + langName + ' voice not available!<br>' +
+                          '<small>Please install voice data (see steps above)</small>';
+        return;
+    }
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = lang;
+    utterance.rate = 0.85;
+    utterance.pitch = 1.1;
+    
+    // Try to find voice
+    let voice = voices.find(v => v.lang.includes(lang));
+    if(!voice && lang === 'mr-IN') {
+        voice = voices.find(v => v.lang.includes('hi-IN')); // Fallback to Hindi
+    }
+    if(voice) utterance.voice = voice;
+    
+    utterance.onend = () => {
+        result.innerHTML = '✅ ' + langName + ' voice working!<br>' +
+                          '<small>Voice: ' + (voice ? voice.name : 'Default') + '</small>';
+    };
+    
+    utterance.onerror = (e) => {
+        result.innerHTML = '❌ Error: ' + e.error + '<br>' +
+                          '<small>Voice may not be available</small>';
+    };
+    
+    speechSynthesis.speak(utterance);
+}
+
+// Load voices
+setTimeout(() => {
+    speechSynthesis.getVoices();
+}, 100);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNITECH - Welcome</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="topBar">
+
+  <div class="logo">UNITECH</div>
+
+  <div class="topIcons">
+      <button class="icon" onclick="callPhone()" title="Call Us">📞</button>
+      <button class="icon" onclick="openWhatsApp()" title="WhatsApp">💬</button>
+      <button class="icon" onclick="openMap()" title="Find Center">📍</button>
+
+      <div class="langWrap">
+        <button class="langBtn" onclick="toggleLang()">अ / A</button>
+        <div id="langMenu" class="langMenu">
+            <div onclick="setLang('mr')">मराठी</div>
+            <div onclick="setLang('hi')">हिंदी</div>
+            <div onclick="setLang('en')">English</div>
+        </div>
+      </div>
+  </div>
+
+</div>
+
+<!-- CENTER -->
+<div class="centerBox">
+    <img src="eraAiFace.png" class="avatar" alt="UNITECH AI Assistant">
+
+    <div class="btnRow">
+        <button class="blackBtn" onclick="goQuestion()">प्रश्न विचारा</button>
+        <button class="yellowBtn" onclick="openMap()">📍 केंद्र शोधा</button>
+    </div>
+
+    <img src="logo.png" class="bottomLogo" alt="UNITECH Logo" onclick="openWebsite()" style="cursor: pointer;" title="Visit Website">
+</div>
+
+<script src="bot.js"></script>
+</body>
+</html>
